@@ -1,14 +1,38 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"net"
+	"os"
 )
 
 func handle(client net.Conn) {
 	defer client.Close()
 
-	fmt.Printf("Got connection from %s\n", client.RemoteAddr())
+	fmt.Printf("Connection with %s started\n", client.RemoteAddr())
+	scanner := bufio.NewScanner(os.Stdin)
+
+	for {
+		fmt.Print("> ")
+		if !scanner.Scan() {
+			if err := scanner.Err(); err != nil {
+				fmt.Println(err)
+			}
+			return
+		}
+
+		msg := scanner.Text()
+		if err := write(client, []byte(msg)); err != nil {
+			return
+		}
+
+		switch msg {
+		case "exit":
+			fmt.Printf("Connection with %s closed\n", client.RemoteAddr())
+			return
+		}
+	}
 }
 
 func create(ip string, port string) {
