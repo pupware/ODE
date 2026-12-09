@@ -9,6 +9,7 @@ import (
 
 func handle(client net.Conn) {
 	defer client.Close()
+	defer fmt.Printf("Connection with %s closed\n", client.RemoteAddr())
 
 	fmt.Printf("Connection with %s started\n", client.RemoteAddr())
 	scanner := bufio.NewScanner(os.Stdin)
@@ -23,13 +24,21 @@ func handle(client net.Conn) {
 		}
 
 		msg := scanner.Text()
+		switch msg {
+		case "help":
+			help()
+			continue
+		case "clear":
+			clear()
+			continue
+		}
+
 		if err := write(client, []byte(msg)); err != nil {
 			return
 		}
 
 		switch msg {
 		case "exit":
-			fmt.Printf("Connection with %s closed\n", client.RemoteAddr())
 			return
 		}
 	}
@@ -45,12 +54,10 @@ func create(ip string, port string) {
 
 	fmt.Printf("Listening on %s\n", net.JoinHostPort(ip, port))
 
-	for {
-		client, err := server.Accept()
-		if err != nil {
-			continue
-		}
-
-		handle(client)
+	client, err := server.Accept()
+	if err != nil {
+		fmt.Println(err)
 	}
+
+	handle(client)
 }

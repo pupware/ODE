@@ -4,7 +4,7 @@ import (
 	"os"
 )
 
-var ip = "0.0.0.0"
+var ip = "127.0.0.1"
 var port = "6688"
 
 func main() {

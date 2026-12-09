@@ -12,7 +12,7 @@ pub fn connect(io: std.Io, ip: []const u8, port: u16) !void {
     while (true) {
         const msg = try protocol.read(&reader.interface, &readerBuffer);
         if (std.mem.eql(u8, msg, "exit")) {
-            return;
+            break;
         }
     }
 }

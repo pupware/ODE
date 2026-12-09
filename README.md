@@ -12,7 +12,6 @@ Starting server
 go run . --ip 127.0.0.1 --port 6688
 ```
 
-
 Starting client
 ```bash
 zig run main.zig
@@ -20,4 +19,3 @@ zig run main.zig
 
 ### Status
 Very early development
-
