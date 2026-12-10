@@ -37,10 +37,17 @@ func handle(client net.Conn) {
 			return
 		}
 
-		switch msg {
-		case "exit":
+		if msg == "exit" {
 			return
 		}
+
+		res, err := read(client)
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
+
+		fmt.Printf("%s", string(res))
 	}
 }
 
