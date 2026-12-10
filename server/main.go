@@ -12,9 +12,9 @@ func main() {
 
 	for i := 0; i < len(args)-1; i++ {
 		switch args[i] {
-		case "--ip":
+		case "ip":
 			ip = args[i+1]
-		case "--port":
+		case "port":
 			port = args[i+1]
 		default:
 			continue

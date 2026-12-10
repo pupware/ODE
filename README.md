@@ -9,7 +9,7 @@ A lightweight, cross-platform remote administration tool
 ### Usage
 Starting server
 ```bash
-go run . --ip 127.0.0.1 --port 6688
+go run . ip 127.0.0.1 port 6688
 ```
 
 Starting client

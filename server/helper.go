@@ -9,7 +9,6 @@ import (
 
 func help() {
 	fmt.Printf("help    Show available commands\n")
-	fmt.Printf("info    Show connection information\n")
 	fmt.Printf("clear   Clear screen\n")
 	fmt.Printf("exit    Exit both client and server\n")
 }
@@ -18,7 +17,7 @@ func clear() {
 	var cmd *exec.Cmd
 
 	if runtime.GOOS == "windows" {
-		cmd = exec.Command("cmd", "/C", "cls")
+		cmd = exec.Command("cls")
 	} else {
 		cmd = exec.Command("clear")
 	}
