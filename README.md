@@ -25,4 +25,4 @@ Very early development
 
 This project is intended for educational and security research purposes only. Use it exclusively on systems you own or have permission to access.
 
-Unauthorized use is strictly prohibited. This software is provided without warranty of any kind. The author takes no responsibilty for misuse or resulting damage from its use.
+Unauthorized use is strictly prohibited. This software is provided without warranty of any kind. The author takes no responsibility for misuse or resulting damage from its use.
