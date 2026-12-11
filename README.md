@@ -18,6 +18,9 @@ Starting client
 zig run main.zig
 ```
 
+### Screenshot
+![Screenshot](images/image.png)
+
 ### Status
 Very early development
 
